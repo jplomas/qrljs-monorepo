@@ -1,0 +1,147 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  # To run a release again that stopped part way: what it published stays.
+  workflow_dispatch:
+
+# Queue, never kill: a cancellation landing between two of the npm publishes
+# would leave some packages on a version the others do not have yet.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # ===========================================================================
+  # CI: build, lint, typecheck and the tests of every package (reusable)
+  # ===========================================================================
+  ci:
+    name: CI
+    uses: ./.github/workflows/build.yml
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  # ===========================================================================
+  # Release: every package is published to npm at the version its
+  # package.json names, if npm does not have that version yet, and a GitHub
+  # release is then made for each. A push to main that changes no version
+  # publishes nothing.
+  #
+  # Publishing uses npm trusted publishing (OIDC): no long-lived token; the
+  # npm-publish environment gates the job. npm signs a provenance statement
+  # for each package by itself.
+  # ===========================================================================
+  release:
+    name: Release
+    needs: ci
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.repository == 'theQRL/qrljs-monorepo'
+    environment: npm-publish
+    permissions:
+      contents: write # create the tags and the GitHub releases
+      id-token: write # npm trusted publishing OIDC token + provenance signing
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      # No `cache` here: a release is not built from a cache that another
+      # workflow run could have written.
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+
+      # Trusted publishing needs npm >= 11.5.1. Do not self-update npm in
+      # place: raise the Node.js version above instead.
+      - name: Check npm supports trusted publishing
+        run: |
+          set -euo pipefail
+          version="$(npm --version)"
+          echo "npm ${version}"
+          node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number)
+            const ok = major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1)))
+            if (!ok) {
+              console.error("::error::npm >= 11.5.1 is needed for trusted publishing")
+              process.exit(1)
+            }
+          ' "${version}"
+
+      # The postinstall of the root builds every package.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Find what is to be released
+        id: plan
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./packages/vm/package.json').version")"
+          pending=""
+          for manifest in packages/*/package.json; do
+            name="$(node -p "require('./${manifest}').name")"
+            own="$(node -p "require('./${manifest}').version")"
+            # The packages are released together, at one version.
+            if [ "${own}" != "${version}" ]; then
+              echo "::error::${name} is at ${own}, not at ${version} as @theqrl/vm is"
+              exit 1
+            fi
+            served="$(npm view "${name}@${version}" version 2>/dev/null || true)"
+            if [ "${served}" != "${version}" ]; then
+              pending="${pending} ${name}"
+            fi
+          done
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if [ -n "${pending}" ]; then
+            echo "to publish at ${version}:${pending}"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "every package is on npm at ${version}: nothing to release"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # In the order of their dependencies. Each package is cleaned, built
+      # and tested again before it is sent (prepublishOnly).
+      - name: Publish to npm
+        if: steps.plan.outputs.release == 'true'
+        run: npx tsx scripts/release-npm.ts --publish=latest
+
+      # npm's CDN can lag the publish; the registry actually serving the
+      # version gates the GitHub releases, so that a release never names a
+      # version consumers cannot install.
+      - name: Verify release is live on npm
+        if: steps.plan.outputs.release == 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          for manifest in packages/*/package.json; do
+            name="$(node -p "require('./${manifest}').name")"
+            ok=""
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              served="$(npm view "${name}@${RELEASE_VERSION}" version 2>/dev/null || true)"
+              if [ "${served}" = "${RELEASE_VERSION}" ]; then
+                echo "${name}@${RELEASE_VERSION} confirmed on attempt ${attempt}"
+                ok=1
+                break
+              fi
+              echo "${name} not yet visible (attempt ${attempt}/10); retrying in 15s"
+              sleep 15
+            done
+            if [ -z "${ok}" ]; then
+              echo "::error::${name}@${RELEASE_VERSION} is not served by the registry after 10 attempts. Run this workflow again: the packages that were published are left as they are."
+              exit 1
+            fi
+          done
+
+      - name: Create GitHub releases
+        if: steps.plan.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.plan.outputs.version }}
+        run: npx tsx scripts/release-github.ts --version="${RELEASE_VERSION}" --target="${GITHUB_SHA}" --yes

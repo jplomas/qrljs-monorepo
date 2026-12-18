@@ -6,7 +6,7 @@
  * Creates package release notes from package metadata or optional changelog files.
  *
  * Usage:
- *   tsx scripts/release-github.ts --version=<version> [--start-with=<package>]
+ *   tsx scripts/release-github.ts --version=<version> [--start-with=<package>] [--target=<ref>] [--yes]
  *
  * Examples:
  *   tsx scripts/release-github.ts --version=10.1.1
@@ -15,6 +15,10 @@
  * Options:
  *   --version=<version>    Version to release (required)
  *   --start-with=<package> Package to start with (for resuming interrupted releases)
+ *   --target=<ref>         Branch or commit the tags are made of (default: main)
+ *   --yes                  Do not ask before each release (for CI)
+ *
+ * A release that exists already is left as it is.
  *
  * Authentication:
  *   Set GITHUB_TOKEN environment variable or be authenticated via `gh` CLI.
@@ -40,11 +44,13 @@ const ACTIVE_PACKAGES = [
 
 const REPO_OWNER = 'theQRL'
 const REPO_NAME = 'qrljs-monorepo'
-const TARGET_BRANCH = 'main'
+const DEFAULT_TARGET = 'main'
 
 interface ParsedArgs {
   version: string
   startWith?: string
+  target: string
+  yes: boolean
 }
 
 function parseArgs(): ParsedArgs {
@@ -53,8 +59,12 @@ function parseArgs(): ParsedArgs {
   const versionArg = args.find((arg) => arg.startsWith('--version='))
   const startWithArg = args.find((arg) => arg.startsWith('--start-with='))
 
+  const targetArg = args.find((arg) => arg.startsWith('--target='))
+
   const version = versionArg?.split('=')[1]
   const startWith = startWithArg?.split('=')[1]
+  const target = targetArg?.split('=')[1] || DEFAULT_TARGET
+  const yes = args.includes('--yes')
 
   if (!version) {
     console.error('Usage: tsx scripts/release-github.ts --version=<version> [--start-with=<package>]')
@@ -79,7 +89,13 @@ function parseArgs(): ParsedArgs {
     process.exit(1)
   }
 
-  return { version, startWith }
+  // The version and the target go into a command line.
+  if (!/^[0-9A-Za-z.+-]+$/.test(version) || !/^[0-9A-Za-z._/-]+$/.test(target)) {
+    console.error('Error: --version or --target has characters that are not expected')
+    process.exit(1)
+  }
+
+  return { version, startWith, target, yes }
 }
 
 /**
@@ -147,11 +163,22 @@ function extractReleaseNotes(releaseNotesPath: string, version: string): string 
 async function createGitHubRelease(
   packageName: string,
   version: string,
-  releaseNotes: string
+  releaseNotes: string,
+  target: string,
+  yes: boolean
 ): Promise<boolean> {
   const fullPackageName = `@theqrl/${packageName}`
   const tag = `${fullPackageName}@${version}`
   const title = `${fullPackageName} v${version}`
+
+  // A release that was made before, by a run that stopped part way, stays.
+  try {
+    execSync(`gh release view "${tag}" --repo="${REPO_OWNER}/${REPO_NAME}"`, { stdio: 'pipe' })
+    console.log(`  ⏭️  ${tag} is released already, skipping\n`)
+    return false
+  } catch {
+    // There is none yet.
+  }
 
   // Write release notes to a temp file to avoid shell escaping issues
   const tempFile = `/tmp/release-notes-${packageName}.md`
@@ -160,17 +187,17 @@ async function createGitHubRelease(
   const command = `gh release create "${tag}" \\
     --repo="${REPO_OWNER}/${REPO_NAME}" \\
     --title="${title}" \\
-    --target="${TARGET_BRANCH}" \\
+    --target="${target}" \\
     --notes-file="${tempFile}"`
 
   console.log(`\n  📋 Release details:`)
   console.log(`     Title: ${title}`)
   console.log(`     Tag: ${tag}`)
-  console.log(`     Target: ${TARGET_BRANCH}`)
+  console.log(`     Target: ${target}`)
   console.log(`\n  🔧 Command to execute:`)
   console.log(`     ${command.replace(/\\\n\s+/g, ' ')}\n`)
 
-  const confirmed = await confirm('  Proceed with this release?')
+  const confirmed = yes || (await confirm('  Proceed with this release?'))
 
   if (!confirmed) {
     console.log('  ⏭️  Skipped\n')
@@ -201,13 +228,13 @@ async function createGitHubRelease(
 }
 
 async function main(): Promise<void> {
-  const { version, startWith } = parseArgs()
+  const { version, startWith, target, yes } = parseArgs()
 
   console.log('\n' + '='.repeat(60))
   console.log('QRL JS GitHub Release Script')
   console.log('='.repeat(60))
   console.log(`Version: ${version}`)
-  console.log(`Target branch: ${TARGET_BRANCH}`)
+  console.log(`Target: ${target}`)
   console.log(`Repository: ${REPO_OWNER}/${REPO_NAME}`)
   if (startWith) {
     console.log(`Starting with: ${startWith}`)
@@ -253,7 +280,7 @@ async function main(): Promise<void> {
       const releaseNotes = extractReleaseNotes(releaseNotesPath, version)
 
       // Create GitHub release (with confirmation)
-      const created = await createGitHubRelease(packageName, version, releaseNotes)
+      const created = await createGitHubRelease(packageName, version, releaseNotes, target, yes)
       if (created) {
         successCount++
       } else {
@@ -265,7 +292,7 @@ async function main(): Promise<void> {
       failCount++
 
       // Ask if user wants to continue after a failure
-      const continueAfterError = await confirm('\n  Continue with remaining packages?')
+      const continueAfterError = yes || (await confirm('\n  Continue with remaining packages?'))
       if (!continueAfterError) {
         console.log('\n  Aborting release process.')
         const nextIndex = packagesToProcess.indexOf(packageName) + 1

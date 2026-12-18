@@ -303,7 +303,35 @@ function packagesInPublishOrder(packages: PackageInfo[]): PackageInfo[] {
   })
 }
 
+/**
+ * Whether the release runs in a GitHub Actions job that can ask for an OIDC
+ * token: npm then takes the publish by trusted publishing, without a login,
+ * and `npm whoami` has no one to name.
+ */
+function isTrustedPublishing(): boolean {
+  return (
+    process.env.GITHUB_ACTIONS === 'true' && process.env.ACTIONS_ID_TOKEN_REQUEST_URL !== undefined
+  )
+}
+
+/** Whether the registry has a version of a package already. */
+function isPublished(name: string, version: string): boolean {
+  try {
+    const served = execSync(`npm view ${name}@${version} version`, {
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    return served === version
+  } catch {
+    return false
+  }
+}
+
 function verifyNpmAuth(): void {
+  if (isTrustedPublishing()) {
+    console.log('\n🔐 npm trusted publishing (OIDC): no login is needed\n')
+    return
+  }
   try {
     const user = execSync('npm whoami', { encoding: 'utf-8' }).trim()
     console.log(`\n🔐 npm authenticated as ${user}\n`)
@@ -325,6 +353,11 @@ function publishPackages(packages: PackageInfo[], tag: string, isFork: boolean, 
 
   for (const pkg of orderedPackages) {
     const displayName = pkg.packageJson.name
+    // A release that stopped part way is run again: what it published stays.
+    if (isPublished(displayName, pkg.packageJson.version)) {
+      console.log(`  ⏭️  ${displayName}@${pkg.packageJson.version} is on npm already, skipping\n`)
+      continue
+    }
     console.log(`  Publishing ${displayName}...`)
     
     try {    
