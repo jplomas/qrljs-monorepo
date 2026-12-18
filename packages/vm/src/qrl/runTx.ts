@@ -90,19 +90,26 @@ export async function runTx(options: RunTxOptions): Promise<RunTxResult> {
   const warmedAccounts = txWarmedAccounts(tx, sender, context, createdAddress)
   const warmedStorage = txWarmedStorage(tx)
 
-  await stateManager.subBalance(sender, tx.gasLimit * gasPrice)
-  // A nonce is of 64 bits. The checks above keep an account from going past
-  // the last one. Where they are skipped, go-qrl starts the account of a call
-  // over at 0 and fails a creation, which is left without a nonce to go to.
-  const nonceAtMax = (await stateManager.getNonce(sender)) === MAX_NONCE
-  if (!nonceAtMax) {
-    await stateManager.incrementNonce(sender)
-  } else if (!tx.isContractCreation()) {
-    await stateManager.setNonce(sender, 0n)
-  }
-
-  await stateManager.checkpoint()
+  // Two checkpoints: the outer one has the gas and the nonce the sender is
+  // taken, the inner one what the transaction does. A transaction that is
+  // refused with an error from here on leaves the state as it was.
+  let checkpoints = 0
   try {
+    await stateManager.checkpoint()
+    checkpoints = 1
+    await stateManager.subBalance(sender, tx.gasLimit * gasPrice)
+    // A nonce is of 64 bits. The checks above keep an account from going past
+    // the last one. Where they are skipped, go-qrl starts the account of a call
+    // over at 0 and fails a creation, which is left without a nonce to go to.
+    const nonceAtMax = (await stateManager.getNonce(sender)) === MAX_NONCE
+    if (!nonceAtMax) {
+      await stateManager.incrementNonce(sender)
+    } else if (!tx.isContractCreation()) {
+      await stateManager.setNonce(sender, 0n)
+    }
+
+    await stateManager.checkpoint()
+    checkpoints = 2
     let execution: qrvmQrl.ExecutionResult
 
     if (tx.isContractCreation() && nonceAtMax) {
@@ -183,8 +190,11 @@ export async function runTx(options: RunTxOptions): Promise<RunTxResult> {
     const gasTip = effectiveGasTip(tx, context, gasPrice)
     if (execution.exceptionError !== undefined) {
       await stateManager.revert()
+      checkpoints = 1
       await refundRemainingGas(stateManager, sender, execution, intrinsic, gasPrice)
       await payCoinbase(stateManager, context.coinbase, execution, intrinsic, gasTip)
+      await stateManager.commit()
+      checkpoints = 0
       await stateManager.cleanupTouchedAccounts()
       return buildResult(tx, sender, gasPrice, execution, intrinsic, 0, createdAddress)
     }
@@ -192,12 +202,17 @@ export async function runTx(options: RunTxOptions): Promise<RunTxResult> {
     await refundRemainingGas(stateManager, sender, execution, intrinsic, gasPrice)
     await payCoinbase(stateManager, context.coinbase, execution, intrinsic, gasTip)
     await stateManager.commit()
+    checkpoints = 1
+    await stateManager.commit()
+    checkpoints = 0
     // The transaction ends: go-qrl drops the empty accounts it touched.
     await stateManager.cleanupTouchedAccounts()
 
     return buildResult(tx, sender, gasPrice, execution, intrinsic, 1, createdAddress)
   } catch (error) {
-    await stateManager.revert()
+    for (; checkpoints > 0; checkpoints--) {
+      await stateManager.revert()
+    }
     throw error
   }
 }

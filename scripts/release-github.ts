@@ -40,7 +40,7 @@ const ACTIVE_PACKAGES = [
 
 const REPO_OWNER = 'theQRL'
 const REPO_NAME = 'qrljs-monorepo'
-const TARGET_BRANCH = 'qrl-adaptation'
+const TARGET_BRANCH = 'main'
 
 interface ParsedArgs {
   version: string

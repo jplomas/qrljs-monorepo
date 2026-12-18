@@ -126,4 +126,21 @@ describe('QRL Merkle Patricia Trie', () => {
       `0x${'7341c5e8f8362fd96bb7c8fb9c67456e57b3175d8ce8256d0666510f62ba3d97'}${'683dc0aec9f594ca39aa271d80ca93e8ac054c51eed0c3d35d7f2e2a557a627d'}`,
     )
   })
+
+  it('takes a key out when it is given an empty value, as go-qrl does', async () => {
+    const trie = new MerklePatriciaTrie()
+    await trie.put(new Uint8Array([1]), utf8ToBytes('one'))
+    const root = bytesToHex(trie.root())
+
+    await trie.put(new Uint8Array([2]), utf8ToBytes('two'))
+    assert.notStrictEqual(bytesToHex(trie.root()), root)
+    await trie.put(new Uint8Array([2]), new Uint8Array(0))
+    assert.strictEqual(bytesToHex(trie.root()), root)
+
+    // A key that is not there is left out as well, and the last one leaves the empty trie.
+    await trie.put(new Uint8Array([3]), new Uint8Array(0))
+    assert.strictEqual(bytesToHex(trie.root()), root)
+    await trie.put(new Uint8Array([1]), new Uint8Array(0))
+    assert.strictEqual(bytesToHex(trie.root()), bytesToHex(new MerklePatriciaTrie().root()))
+  })
 })

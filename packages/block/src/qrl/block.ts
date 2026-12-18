@@ -123,6 +123,11 @@ export class Block {
   }
 
   public static fromSerialized(serialized: Uint8Array): Block {
+    // Decoding takes many times the memory of what is decoded, so a block
+    // that is above the largest size is refused before it is decoded.
+    if (serialized.length > MAX_BLOCK_SIZE) {
+      throw blockValidationError('BLOCK_OVERSIZED', 'QRL block is above the largest size')
+    }
     return Block.fromRaw(RLP.decode(serialized))
   }
 

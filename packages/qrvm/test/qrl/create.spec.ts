@@ -346,4 +346,63 @@ describe('QRVM create opcodes', () => {
       assert.strictEqual(result.gasUsed, gasUsed)
     }
   })
+
+  it('keeps the logs of the code that makes a contract, as go-qrl does', async () => {
+    // LOG0 of nothing, then a return of no code.
+    const initCode = [0x5f, 0x5f, 0xc0, 0x5f, 0x5f, 0xf3]
+    // What comes after the creation: the address is dropped, and a LOG0 follows.
+    const after = [0x50, 0x5f, 0x5f, 0xc0, 0x00]
+
+    for (const made of ['create', 'create2'] as const) {
+      const stateManager = new stateQrl.StateManager()
+      const caller = address(made === 'create' ? 0x31 : 0x32)
+      const salt = new Uint8Array(64)
+      const child =
+        made === 'create'
+          ? utilQrl.createContractAddress(caller, 0n)
+          : utilQrl.createContractAddress2(caller, salt, keccak_512(new Uint8Array(initCode)))
+      const code =
+        made === 'create' ? createCode(initCode, 0, after) : create2Code(initCode, 0, 0, after)
+
+      const result = await new qrl.QRVM({ stateManager }).runCode({
+        to: caller,
+        code: new Uint8Array(code),
+      })
+
+      assert.isUndefined(result.exceptionError)
+      // The log of the contract that was made comes first, then that of its maker.
+      assert.deepEqual(
+        result.logs?.map((log) => bytesToHex(log.address.toBytes())),
+        [bytesToHex(child.toBytes()), bytesToHex(caller.toBytes())],
+      )
+    }
+  })
+
+  it('drops the logs of a creation that fails', async () => {
+    // LOG0 of nothing, then a revert.
+    const initCode = [0x5f, 0x5f, 0xc0, 0x5f, 0x5f, 0xfd]
+    const caller = address(0x33)
+    const result = await new qrl.QRVM({ stateManager: new stateQrl.StateManager() }).runCode({
+      to: caller,
+      code: new Uint8Array(createCode(initCode, 0, [0x50, 0x5f, 0x5f, 0xc0, 0x00])),
+    })
+
+    assert.isUndefined(result.exceptionError)
+    assert.deepEqual(
+      result.logs?.map((log) => bytesToHex(log.address.toBytes())),
+      [bytesToHex(caller.toBytes())],
+    )
+  })
+
+  it('gives code that is run without a gas limit the gas of a block at most', async () => {
+    // JUMPDEST, and a jump back to it: a loop that only the gas ends.
+    const result = await new qrl.QRVM({ stateManager: new stateQrl.StateManager() }).runCode({
+      to: address(0x34),
+      code: new Uint8Array([0x5b, 0x5f, 0x56]),
+    })
+
+    assert.isDefined(result.exceptionError)
+    assert.strictEqual(result.gasUsed, qrl.DEFAULT_MESSAGE_GAS_LIMIT)
+    assert.strictEqual(qrl.DEFAULT_MESSAGE_GAS_LIMIT, 20_000_000n)
+  })
 })

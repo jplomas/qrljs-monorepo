@@ -833,4 +833,29 @@ describe('runTx', () => {
     assert.strictEqual(result.status, 1)
     assert.strictEqual(result.gasUsed, 25403n)
   })
+
+  it('leaves the state as it was when a transaction is refused part way', async () => {
+    const stateManager = new stateQrl.StateManager()
+    const sender = address(0x41)
+    await stateManager.setBalance(sender, 100_000n)
+    const before = await stateManager.getStateRoot()
+
+    // The balance is not looked at first, and does not cover the value: the
+    // gas was taken and the nonce went up before that was found.
+    await assertRejects(() =>
+      qrl.runTx({
+        tx: tx({ gasFeeCap: 1n, value: 1_000_000n }),
+        stateManager,
+        sender,
+        skipBalance: true,
+        context: { chainId: 1n },
+      }),
+    )
+
+    assert.strictEqual(await stateManager.getBalance(sender), 100_000n)
+    assert.strictEqual(await stateManager.getNonce(sender), 0n)
+    assert.deepEqual(await stateManager.getStateRoot(), before)
+    // No checkpoint is left open either.
+    await assertRejects(() => stateManager.revert())
+  })
 })

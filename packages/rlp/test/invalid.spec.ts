@@ -91,4 +91,13 @@ describe('invalid geth tests', () => {
       )
     })
   }
+
+  it('should not encode a number that is not a whole and exact one', () => {
+    for (const value of [Number.NaN, 1.5, Number.POSITIVE_INFINITY, 2 ** 53, -1]) {
+      assert.throws(() => RLP.encode(value), /Invalid integer/)
+    }
+    // A large number is given as a bigint.
+    assert.deepEqual(RLP.encode(2n ** 53n), hexToBytes('8720000000000000'))
+    assert.deepEqual(RLP.encode(0), hexToBytes('80'))
+  })
 })

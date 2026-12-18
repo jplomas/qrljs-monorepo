@@ -624,6 +624,9 @@ export class Interpreter {
             })
             gasUsed = consumeGas(gasUsed, message.gasLimit, create.result.gasUsed)
             if (create.result.exceptionError === undefined) {
+              // The logs of the code that made the contract are those of the
+              // transaction too, as the logs of a call are.
+              logs.push(...(create.result.logs ?? []).map(copyExecutionLog))
               returnData = new Uint8Array(0)
               pushAddress(stack, create.address)
             } else {
@@ -739,6 +742,9 @@ export class Interpreter {
             })
             gasUsed = consumeGas(gasUsed, message.gasLimit, create.result.gasUsed)
             if (create.result.exceptionError === undefined) {
+              // The logs of the code that made the contract are those of the
+              // transaction too, as the logs of a call are.
+              logs.push(...(create.result.logs ?? []).map(copyExecutionLog))
               returnData = new Uint8Array(0)
               pushAddress(stack, create.address)
             } else {

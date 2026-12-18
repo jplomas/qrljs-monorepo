@@ -27,6 +27,13 @@ export interface MessageData {
   isStatic?: boolean
 }
 
+/**
+ * The gas of a message that is given none: the highest gas limit of a block.
+ * It bounds what code that is run without a gas limit can take of time and
+ * of memory.
+ */
+export const DEFAULT_MESSAGE_GAS_LIMIT = 20_000_000n
+
 export class Message {
   public readonly caller: qrl.Address
   public readonly to: qrl.Address
@@ -45,7 +52,7 @@ export class Message {
     this.data = new Uint8Array(data.data ?? new Uint8Array(0))
     this.code = new Uint8Array(data.code ?? new Uint8Array(0))
     this.returnData = new Uint8Array(data.returnData ?? new Uint8Array(0))
-    this.gasLimit = data.gasLimit ?? 0xffffffffffn
+    this.gasLimit = data.gasLimit ?? DEFAULT_MESSAGE_GAS_LIMIT
     this.depth = data.depth ?? 0
     this.isStatic = data.isStatic ?? false
   }

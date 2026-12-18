@@ -261,6 +261,13 @@ function toBytes(v: Input): Uint8Array {
     return utf8ToBytes(v)
   }
   if (typeof v === 'number' || typeof v === 'bigint') {
+    // A number that is not a whole one, or that is above what a number holds
+    // exactly, has no encoding: a bigint is to be given for a large one.
+    if (typeof v === 'number' && !Number.isSafeInteger(v)) {
+      throw QRLJSErrorWithoutCode(
+        'Invalid integer as argument, must be a safe integer or a bigint!',
+      )
+    }
     if (!v) {
       return Uint8Array.from([])
     }

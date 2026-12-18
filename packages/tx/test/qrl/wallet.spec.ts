@@ -226,4 +226,23 @@ describe('MLDSA87Wallet', () => {
     // The public key and the address are no secret, and stay.
     assert.strictEqual(bytesToHex(wallet.getAddress().toBytes()), ADDRESS)
   })
+
+  it('does not give its seed or its secret key away when it is written out', () => {
+    const wallet = qrl.MLDSA87Wallet.fromSeed(SEED)
+    const seed = bytesToHex(SEED).slice(2)
+
+    // Neither is a property of the wallet,
+    assert.deepEqual(Object.keys(wallet).sort(), ['descriptor', 'publicKey'])
+    for (const value of Object.values(wallet as unknown as Record<string, unknown>)) {
+      assert.isFalse(value instanceof Uint8Array && value.length === 4896)
+    }
+    // and as JSON it is what is public of it.
+    const json = JSON.stringify(wallet)
+    assert.notInclude(json, seed)
+    assert.deepEqual(JSON.parse(json), {
+      descriptor: '0x010000',
+      publicKey: bytesToHex(wallet.publicKey),
+      address: wallet.getAddress().toString(),
+    })
+  })
 })

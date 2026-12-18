@@ -7,7 +7,7 @@ import {
   cryptoSignSignature,
   validatePublicKey as validateMLDSA87PublicKey,
 } from '@theqrl/mldsa87'
-import { concatBytes, qrl } from '@theqrl/util'
+import { bytesToHex, concatBytes, qrl } from '@theqrl/util'
 
 import {
   DESCRIPTOR_BYTES,
@@ -94,21 +94,24 @@ export class MLDSA87Wallet implements Wallet {
   public readonly descriptor: Uint8Array
   public readonly publicKey: Uint8Array
 
-  private readonly seed: Uint8Array
-  private readonly secretKey: Uint8Array
-  private zeroized = false
+  // The seed and the secret key are private to the class at run time too:
+  // they are not properties, so that a wallet that is logged, or written as
+  // JSON, does not give them away.
+  readonly #seed: Uint8Array
+  readonly #secretKey: Uint8Array
+  #zeroized = false
 
   private constructor(seed: Uint8Array) {
     if (!(seed instanceof Uint8Array) || seed.length !== SEED_BYTES) {
       throw signingError('INVALID_SEED', `QRL seed is not of ${SEED_BYTES} bytes`)
     }
-    this.seed = new Uint8Array(seed)
+    this.#seed = new Uint8Array(seed)
     this.descriptor = new Uint8Array([MLDSA87_WALLET_TYPE, 0, 0])
     this.publicKey = new Uint8Array(MLDSA87_PUBLIC_KEY_BYTES)
-    this.secretKey = new Uint8Array(CryptoSecretKeyBytes)
+    this.#secretKey = new Uint8Array(CryptoSecretKeyBytes)
     // The keys are made of the SHA-256 hash of the seed.
-    const keySeed = sha256(this.seed)
-    cryptoSignKeypair(keySeed, this.publicKey, this.secretKey)
+    const keySeed = sha256(this.#seed)
+    cryptoSignKeypair(keySeed, this.publicKey, this.#secretKey)
     keySeed.fill(0)
   }
 
@@ -164,7 +167,7 @@ export class MLDSA87Wallet implements Wallet {
   /** The descriptor and the seed after it. Whoever has it has the keys. */
   public getExtendedSeed(): Uint8Array {
     this.usable()
-    return concatBytes(this.descriptor, this.seed)
+    return concatBytes(this.descriptor, this.#seed)
   }
 
   /**
@@ -196,22 +199,31 @@ export class MLDSA87Wallet implements Wallet {
     cryptoSignSignature(
       signature,
       digest,
-      this.secretKey,
+      this.#secretKey,
       options.deterministic !== true,
       signingContext(this.descriptor),
     )
     return signature
   }
 
+  /** The wallet as JSON: what is public of it, and never its seed or its keys. */
+  public toJSON(): { descriptor: string; publicKey: string; address: string } {
+    return {
+      descriptor: bytesToHex(this.descriptor),
+      publicKey: bytesToHex(this.publicKey),
+      address: this.getAddress().toString(),
+    }
+  }
+
   /** Overwrites the seed and the secret key. The wallet signs nothing after it. */
   public zeroize(): void {
-    this.seed.fill(0)
-    this.secretKey.fill(0)
-    this.zeroized = true
+    this.#seed.fill(0)
+    this.#secretKey.fill(0)
+    this.#zeroized = true
   }
 
   private usable(): void {
-    if (this.zeroized) {
+    if (this.#zeroized) {
       throw signingError('WALLET_ZEROIZED', 'QRL wallet has no keys any more')
     }
   }
