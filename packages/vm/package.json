@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/vm",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "QRL virtual machine execution, receipts, and tracing primitives",
   "keywords": ["qrl", "vm"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/vm#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/vm"
   },
   "license": "MPL-2.0",
@@ -46,14 +46,14 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/block": "^10.1.2",
-    "@theqrl/qrvm": "^10.1.2",
-    "@theqrl/statemanager": "^10.1.2",
-    "@theqrl/tx": "^10.1.2",
-    "@theqrl/util": "^10.1.2"
+    "@theqrl/block": "^1.0.0",
+    "@theqrl/qrvm": "^1.0.0",
+    "@theqrl/statemanager": "^1.0.0",
+    "@theqrl/tx": "^1.0.0",
+    "@theqrl/util": "^1.0.0"
   },
   "devDependencies": {
-    "@theqrl/blockchain": "^10.1.2"
+    "@theqrl/blockchain": "^1.0.0"
   },
   "engines": {
     "node": ">=20"

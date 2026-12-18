@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/rlp",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "Recursive Length Prefix encoding helper retained for QRL serialization",
   "keywords": ["qrl", "rlp", "serialization"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/rlp#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/rlp"
   },
   "license": "MPL-2.0",

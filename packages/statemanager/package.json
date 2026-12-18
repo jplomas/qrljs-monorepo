@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/statemanager",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "In-memory QRL account, storage, and genesis state manager",
   "keywords": ["qrl", "statemanager", "state"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/statemanager#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/statemanager"
   },
   "license": "MPL-2.0",
@@ -46,9 +46,9 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/mpt": "^10.1.2",
-    "@theqrl/rlp": "^10.1.2",
-    "@theqrl/util": "^10.1.2"
+    "@theqrl/mpt": "^1.0.0",
+    "@theqrl/rlp": "^1.0.0",
+    "@theqrl/util": "^1.0.0"
   },
   "devDependencies": {},
   "publishConfig": {

@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/block",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "QRL block, header, log, receipt, and root helpers",
   "keywords": ["qrl", "block"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/block#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/block"
   },
   "license": "MPL-2.0",
@@ -49,10 +49,10 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/mpt": "^10.1.2",
-    "@theqrl/rlp": "^10.1.2",
-    "@theqrl/tx": "^10.1.2",
-    "@theqrl/util": "^10.1.2"
+    "@theqrl/mpt": "^1.0.0",
+    "@theqrl/rlp": "^1.0.0",
+    "@theqrl/tx": "^1.0.0",
+    "@theqrl/util": "^1.0.0"
   },
   "devDependencies": {},
   "engines": {
