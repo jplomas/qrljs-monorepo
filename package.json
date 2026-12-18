@@ -1,7 +1,9 @@
 {
   "name": "root",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -25,32 +27,32 @@
     "tsc": "npm run tsc --workspaces --if-present"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
+    "@biomejs/biome": "2.6.10",
     "@eslint/js": "^9.22.0",
-    "@types/estree": "^1.0.1",
-    "@types/node": "22.13.10",
+    "@types/estree": "^1.0.11",
+    "@types/node": "26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.26.1",
     "@typescript-eslint/parser": "^8.26.1",
-    "@vitest/browser": "^4.1.12",
-    "@vitest/browser-playwright": "^4.1.12",
-    "@vitest/coverage-istanbul": "^4.1.12",
-    "@vitest/coverage-v8": "^4.1.12",
-    "@vitest/ui": "^4.1.12",
-    "cspell": "^8.17.5",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "cspell": "^10.7.0",
     "embedme": "1.22.1",
     "eslint": "^9.22.0",
     "eslint-plugin-import": "^2.31.0",
-    "lint-staged": "15.5.0",
-    "lockfile-lint-api": "^5.9.1",
-    "sort-package-json": "3.0.0",
-    "tsx": "^4.19.3",
+    "lint-staged": "17.7.0",
+    "lockfile-lint-api": "^5.10.2",
+    "sort-package-json": "4.1.0",
+    "tsx": "^4.23.15",
     "typedoc": "^0.28.3",
     "typedoc-plugin-markdown": "^4.6.3",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.26.1",
     "vite-plugin-top-level-await": "^1.5.0",
     "vite-plugin-wasm": "^3.4.1",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "*"

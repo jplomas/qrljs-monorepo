@@ -1,9 +1,8 @@
 import { keccak_512 } from '@noble/hashes/sha3.js'
-import { RLP } from '@theqrl/rlp'
-import { bytesToHex, hexToBytes } from '@theqrl/util'
-
 import type { Input } from '@theqrl/rlp'
+import { RLP } from '@theqrl/rlp'
 import type { PrefixedHexString } from '@theqrl/util'
+import { bytesToHex, hexToBytes } from '@theqrl/util'
 
 // Keccak-512 of the RLP of an empty string.
 const EMPTY_TRIE_ROOT = hexToBytes(

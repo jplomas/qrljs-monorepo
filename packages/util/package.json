@@ -1,8 +1,12 @@
 {
   "name": "@theqrl/util",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generic byte helpers and QRL address utilities",
-  "keywords": ["qrl", "utilities", "utils"],
+  "keywords": [
+    "qrl",
+    "utilities",
+    "utils"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/util#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -71,7 +75,10 @@
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -93,7 +100,7 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/rlp": "^1.0.0"
+    "@theqrl/rlp": "^1.0.1"
   },
   "devDependencies": {},
   "engines": {

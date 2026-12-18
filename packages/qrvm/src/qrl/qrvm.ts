@@ -2,7 +2,7 @@ import { qrl as stateQrl } from '@theqrl/statemanager'
 import type { qrl } from '@theqrl/util'
 
 import { Interpreter, type WarmStorageAccess } from './interpreter.ts'
-import { type ExecutionContext, Message, defaultExecutionContext } from './message.ts'
+import { defaultExecutionContext, type ExecutionContext, Message } from './message.ts'
 import { isPrecompile, runPrecompile } from './precompiles.ts'
 import { type ExecutionResult } from './result.ts'
 import type { TraceListener } from './trace.ts'

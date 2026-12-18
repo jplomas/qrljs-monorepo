@@ -1,20 +1,18 @@
 import { keccak_256, keccak_512 } from '@noble/hashes/sha3.js'
 import type { qrl as stateQrl } from '@theqrl/statemanager'
 import { qrl } from '@theqrl/util'
-import type { TraceListener } from './trace.ts'
-
 import { AccessList } from './accessList.ts'
 import { VMError, VMGasOverflow, VMOutOfGas, VMRevert } from './errors.ts'
 import { faultOf } from './fault.ts'
 import {
-  CALL_CREATE_DEPTH,
-  GAS,
-  MAX_CODE_SIZE,
-  MAX_INIT_CODE_SIZE,
   baseGas,
+  CALL_CREATE_DEPTH,
   childCallGas,
   codeDepositGas,
   dynamicGas,
+  GAS,
+  MAX_CODE_SIZE,
+  MAX_INIT_CODE_SIZE,
   sLoadDynamicGas,
   sStoreDynamicGas,
 } from './gas.ts'
@@ -23,6 +21,7 @@ import { type ExecutionContext, Message } from './message.ts'
 import { isPrecompile, runPrecompile } from './precompiles.ts'
 import { type ExecutionLog, type ExecutionResult } from './result.ts'
 import { Stack } from './stack.ts'
+import type { TraceListener } from './trace.ts'
 import { TransientStorage } from './transientStorage.ts'
 import { Uint512 } from './uint512.ts'
 

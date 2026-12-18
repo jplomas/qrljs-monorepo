@@ -9,9 +9,9 @@ import {
 export {
   DEFAULT_ERROR_CODE,
   QRLJSError,
-  QRLJSErrorWithoutCode,
   type QRLJSErrorMetaData,
   type QRLJSErrorObject,
+  QRLJSErrorWithoutCode,
 }
 
 // Below here: specific monorepo-wide errors (examples and commented out)

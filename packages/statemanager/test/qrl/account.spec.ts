@@ -1,9 +1,7 @@
+import type { PrefixedHexString } from '@theqrl/util'
 import { bytesToHex, equalsBytes, hexToBytes } from '@theqrl/util'
 import { assert, describe, it } from 'vitest'
-
 import { qrl as stateQrl } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
 
 describe('Account', () => {
   it('creates an empty QRL account with QRL empty hashes', () => {

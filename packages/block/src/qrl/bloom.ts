@@ -1,9 +1,8 @@
 import { keccak_512 } from '@noble/hashes/sha3.js'
 
 import { LOGS_BLOOM_BYTES } from './constants.ts'
-import { validateBloom, zeroBloom } from './utils.ts'
-
 import type { Log } from './log.ts'
+import { validateBloom, zeroBloom } from './utils.ts'
 
 export interface BloomBacked {
   logsBloom: Uint8Array

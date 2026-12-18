@@ -1,23 +1,22 @@
 import { sha256 } from '@noble/hashes/sha2.js'
 import { shake256 } from '@noble/hashes/sha3.js'
 import {
+  cryptoSignVerify,
   CryptoPublicKeyBytes as MLDSA87_PUBLIC_KEY_BYTES,
   CryptoBytes as MLDSA87_SIGNATURE_BYTES,
-  cryptoSignVerify,
   validatePublicKey,
 } from '@theqrl/mldsa87'
 import { bytesToBigInt, qrl } from '@theqrl/util'
 
 import { VMError } from './errors.ts'
+import type { ExecutionResult } from './result.ts'
 import { WORD_BYTES } from './uint512.ts'
 import {
+  verifyLegacyXMSS,
   XMSS_EXTENDED_PK_BYTES,
   XMSS_MAX_HEIGHT,
   XMSS_MIN_HEIGHT,
-  verifyLegacyXMSS,
 } from './xmss.ts'
-
-import type { ExecutionResult } from './result.ts'
 
 const PRECOMPILE_DEPOSIT_ROOT = 0x01
 const PRECOMPILE_SHA256 = 0x02

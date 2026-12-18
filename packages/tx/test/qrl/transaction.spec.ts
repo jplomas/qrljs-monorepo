@@ -1,8 +1,7 @@
 import { keccak_512 } from '@noble/hashes/sha3.js'
-import { assert, describe, it } from 'vitest'
-
 import { RLP } from '@theqrl/rlp'
 import { bytesToHex, qrl as qrlUtil } from '@theqrl/util'
+import { assert, describe, it } from 'vitest'
 
 import { qrl } from '../../src/index.ts'
 

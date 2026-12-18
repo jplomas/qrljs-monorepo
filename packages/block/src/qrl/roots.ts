@@ -1,14 +1,12 @@
 import { MerklePatriciaTrie } from '@theqrl/mpt'
+import type { Input } from '@theqrl/rlp'
 import { RLP } from '@theqrl/rlp'
 import { qrl as txQrl } from '@theqrl/tx'
 import { concatBytes } from '@theqrl/util'
-
 import { type Log } from './log.ts'
 import { type Receipt } from './receipt.ts'
 import { bigintToRLP, emptyRootHash } from './utils.ts'
 import { type Withdrawal } from './withdrawal.ts'
-
-import type { Input } from '@theqrl/rlp'
 
 export async function genTransactionsRoot(
   transactions: readonly txQrl.DynamicFeeTransaction[],

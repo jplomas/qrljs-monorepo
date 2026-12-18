@@ -1,9 +1,7 @@
+import type { PrefixedHexString } from '@theqrl/util'
 import { bytesToHex, hexToBytes } from '@theqrl/util'
 import { assert, describe, it } from 'vitest'
-
 import { MerklePatriciaTrie } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
 
 const utf8ToBytes = (value: string): Uint8Array => new TextEncoder().encode(value)
 

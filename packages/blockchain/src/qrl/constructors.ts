@@ -1,7 +1,6 @@
-import { Blockchain } from './blockchain.ts'
-import { type GenesisData, createGenesisBlock, genGenesisStateRoot } from './genesis.ts'
-
 import type { qrl as blockQrl } from '@theqrl/block'
+import { Blockchain } from './blockchain.ts'
+import { createGenesisBlock, type GenesisData, genGenesisStateRoot } from './genesis.ts'
 
 export interface CreateBlockchainOptions {
   /** The genesis block of the chain. Given, the genesis and its state root are not looked at. */

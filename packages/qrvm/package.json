@@ -1,8 +1,14 @@
 {
   "name": "@theqrl/qrvm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "QRVM bytecode interpreter and execution primitives",
-  "keywords": ["qrl", "qrvm", "vm", "bytecode", "typescript"],
+  "keywords": [
+    "qrl",
+    "qrvm",
+    "vm",
+    "bytecode",
+    "typescript"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/qrvm#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -14,7 +20,9 @@
   },
   "license": "MPL-2.0",
   "author": "QRL JS contributors",
-  "contributors": ["Alex Beregszaszi <alex@rtfs.hu>"],
+  "contributors": [
+    "Alex Beregszaszi <alex@rtfs.hu>"
+  ],
   "sideEffects": false,
   "type": "module",
   "exports": {
@@ -28,7 +36,10 @@
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -52,8 +63,8 @@
   "dependencies": {
     "@noble/hashes": "^2.0.1",
     "@theqrl/mldsa87": "^2.2.0",
-    "@theqrl/statemanager": "^1.0.0",
-    "@theqrl/util": "^1.0.0"
+    "@theqrl/statemanager": "^1.0.1",
+    "@theqrl/util": "^1.0.1"
   },
   "devDependencies": {},
   "engines": {

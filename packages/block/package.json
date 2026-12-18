@@ -1,8 +1,11 @@
 {
   "name": "@theqrl/block",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "QRL block, header, log, receipt, and root helpers",
-  "keywords": ["qrl", "block"],
+  "keywords": [
+    "qrl",
+    "block"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/block#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -27,7 +30,10 @@
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -49,10 +55,10 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/mpt": "^1.0.0",
-    "@theqrl/rlp": "^1.0.0",
-    "@theqrl/tx": "^1.0.0",
-    "@theqrl/util": "^1.0.0"
+    "@theqrl/mpt": "^1.0.1",
+    "@theqrl/rlp": "^1.0.1",
+    "@theqrl/tx": "^1.0.1",
+    "@theqrl/util": "^1.0.1"
   },
   "devDependencies": {},
   "engines": {

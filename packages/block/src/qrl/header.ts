@@ -1,7 +1,7 @@
 import { keccak_512 } from '@noble/hashes/sha3.js'
+import type { Input } from '@theqrl/rlp'
 import { RLP } from '@theqrl/rlp'
 import { bytesToBigInt, equalsBytes, qrl } from '@theqrl/util'
-
 import {
   BASE_FEE_CHANGE_DENOMINATOR,
   ELASTICITY_MULTIPLIER,
@@ -10,6 +10,7 @@ import {
   MIN_GAS_LIMIT,
 } from './constants.ts'
 import { blockError, blockValidationError } from './errors.ts'
+import type { JSONHex } from './utils.ts'
 import {
   bigintToRLP,
   copyBytes,
@@ -24,9 +25,6 @@ import {
   zeroHash,
   zeroRoot,
 } from './utils.ts'
-
-import type { Input } from '@theqrl/rlp'
-import type { JSONHex } from './utils.ts'
 
 const MAX_UINT64 = (1n << 64n) - 1n
 const HEADER_FIELDS = 14

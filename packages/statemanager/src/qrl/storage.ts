@@ -1,4 +1,4 @@
-import { QRLJSErrorWithoutCode, equalsBytes } from '@theqrl/util'
+import { equalsBytes, QRLJSErrorWithoutCode } from '@theqrl/util'
 
 import { STORAGE_KEY_BYTES, STORAGE_VALUE_BYTES } from './constants.ts'
 

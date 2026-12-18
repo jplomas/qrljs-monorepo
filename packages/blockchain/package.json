@@ -1,8 +1,11 @@
 {
   "name": "@theqrl/blockchain",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "QRL blockchain: the blocks of a chain, its head, and the rules a block is taken by",
-  "keywords": ["qrl", "blockchain"],
+  "keywords": [
+    "qrl",
+    "blockchain"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/blockchain#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -27,7 +30,10 @@
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -48,9 +54,9 @@
     "tsc": "../../config/cli/ts-compile.sh"
   },
   "dependencies": {
-    "@theqrl/block": "^1.0.0",
-    "@theqrl/statemanager": "^1.0.0",
-    "@theqrl/util": "^1.0.0"
+    "@theqrl/block": "^1.0.1",
+    "@theqrl/statemanager": "^1.0.1",
+    "@theqrl/util": "^1.0.1"
   },
   "devDependencies": {},
   "engines": {

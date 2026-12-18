@@ -1,13 +1,10 @@
 import { keccak_512, shake256 } from '@noble/hashes/sha3.js'
+import type { Input } from '@theqrl/rlp'
 import { RLP } from '@theqrl/rlp'
-
 import { bytesToHex, equalsBytes, hexToBytes } from '../bytes.ts'
 import { QRLJSErrorWithoutCode } from '../errors.ts'
-
-import { ADDRESS_BYTES, ADDRESS_HEX_LENGTH, ADDRESS_PREFIX } from './constants.ts'
-
-import type { Input } from '@theqrl/rlp'
 import type { PrefixedHexString } from '../types.ts'
+import { ADDRESS_BYTES, ADDRESS_HEX_LENGTH, ADDRESS_PREFIX } from './constants.ts'
 
 const ADDRESS_RE = new RegExp(`^${ADDRESS_PREFIX}[0-9a-fA-F]{${ADDRESS_HEX_LENGTH}}$`)
 const HEX_RE = new RegExp(`^0x[0-9a-fA-F]{${ADDRESS_HEX_LENGTH}}$`)

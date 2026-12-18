@@ -1,18 +1,16 @@
+import type { Input } from '@theqrl/rlp'
 import { RLP } from '@theqrl/rlp'
 import { qrl as txQrl } from '@theqrl/tx'
 import { equalsBytes } from '@theqrl/util'
-
 import { createReceiptsBloom } from './bloom.ts'
 import { MAX_BLOCK_SIZE } from './constants.ts'
 import { blockError, blockValidationError } from './errors.ts'
 import { BlockHeader, type BlockHeaderData, type BlockHeaderJSON } from './header.ts'
+import type { Receipt, ReceiptJSON } from './receipt.ts'
 import { genTransactionsRoot, genWithdrawalsRoot } from './roots.ts'
+import type { JSONHex } from './utils.ts'
 import { hex } from './utils.ts'
 import { Withdrawal, type WithdrawalJSON } from './withdrawal.ts'
-
-import type { Input } from '@theqrl/rlp'
-import type { Receipt, ReceiptJSON } from './receipt.ts'
-import type { JSONHex } from './utils.ts'
 
 export interface BlockData {
   header?: BlockHeader | BlockHeaderData
@@ -149,7 +147,7 @@ function normalizeHeader(
   if (header instanceof BlockHeader) {
     return header
   }
-  const gasUsed = receipts.at(-1)?.cumulativeGasUsed
+  const gasUsed = receipts[receipts.length - 1]?.cumulativeGasUsed
   return new BlockHeader({
     ...header,
     gasUsed: header?.gasUsed ?? gasUsed ?? 0n,

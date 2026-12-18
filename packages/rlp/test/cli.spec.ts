@@ -1,7 +1,6 @@
+import type { ChildProcessWithoutNullStreams } from 'child_process'
 import { spawn } from 'child_process'
 import { assert, describe, it } from 'vitest'
-
-import type { ChildProcessWithoutNullStreams } from 'child_process'
 
 export function cliRunHelper(
   cliArgs: string[],

@@ -1,8 +1,8 @@
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
 import pluginJs from '@eslint/js'
 import importPlugin from 'eslint-plugin-import'
+import { dirname } from 'path'
 import tseslint from 'typescript-eslint'
+import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
