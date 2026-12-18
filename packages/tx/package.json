@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/tx",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "QRL transaction construction, serialization, and signing helpers",
   "keywords": ["qrl", "transactions"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/tx#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/tx"
   },
   "license": "MPL-2.0",
@@ -57,8 +57,8 @@
   "dependencies": {
     "@noble/hashes": "^2.0.1",
     "@theqrl/mldsa87": "^2.2.0",
-    "@theqrl/rlp": "^10.1.2",
-    "@theqrl/util": "^10.1.2"
+    "@theqrl/rlp": "^1.0.0",
+    "@theqrl/util": "^1.0.0"
   },
   "devDependencies": {},
   "engines": {

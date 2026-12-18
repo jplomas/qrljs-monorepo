@@ -1,6 +1,6 @@
 {
   "name": "@theqrl/util",
-  "version": "10.1.2",
+  "version": "1.0.0",
   "description": "Generic byte helpers and QRL address utilities",
   "keywords": ["qrl", "utilities", "utils"],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/util#readme",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theQRL/qrljs-monorepo.git",
+    "url": "git+https://github.com/theQRL/qrljs-monorepo.git",
     "directory": "packages/util"
   },
   "license": "MPL-2.0",
@@ -93,7 +93,7 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/rlp": "^10.1.2"
+    "@theqrl/rlp": "^1.0.0"
   },
   "devDependencies": {},
   "engines": {
