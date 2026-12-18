@@ -2,10 +2,17 @@ name: Build
 on:
   pull_request:
     types: [opened, reopened, synchronize]
+  # A push to main is built by the Release workflow, which calls this one.
   push:
-    branches: [main]
     tags: ['*']
+  workflow_call:
+    secrets:
+      CODECOV_TOKEN:
+        required: false
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   cwd: ${{github.workspace}}
@@ -19,16 +26,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: dep-cache
         with:
           path: ${{github.workspace}}/node_modules
           key: npm-${{ hashFiles('package-lock.json') }}
 
       - name: Use Node.js 24
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
           cache: 'npm'
@@ -37,13 +46,13 @@ jobs:
         working-directory: ${{github.workspace}}
 
       - name: Cache dependencies
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{github.workspace}}
           key: npm-${{ hashFiles('package-lock.json') }}
 
       - name: Cache build
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{github.workspace}}
           key: npm-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
@@ -54,56 +63,64 @@ jobs:
   block:
     needs: build
     uses: ./.github/workflows/block-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   blockchain:
     needs: build
     uses: ./.github/workflows/blockchain-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   mpt:
     needs: build
     uses: ./.github/workflows/mpt-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   qrvm:
     needs: build
     uses: ./.github/workflows/qrvm-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   rlp:
     needs: build
     uses: ./.github/workflows/rlp-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   statemanager:
     needs: build
     uses: ./.github/workflows/statemanager-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   tx:
     needs: build
     uses: ./.github/workflows/tx-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
   util:
     needs: build
     uses: ./.github/workflows/util-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 
@@ -116,7 +133,8 @@ jobs:
   vm:
     needs: build
     uses: ./.github/workflows/vm-build.yml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
       dep-cache-key: ${{ needs.build.outputs.dep-cache-key }}
 

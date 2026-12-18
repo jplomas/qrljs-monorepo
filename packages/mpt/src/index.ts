@@ -59,7 +59,15 @@ interface LeafNode {
 export class MerklePatriciaTrie {
   readonly #entries = new Map<string, TrieEntry>()
 
+  /**
+   * Puts a value under a key. As in go-qrl, an empty value takes the key out
+   * of the trie.
+   */
   async put(key: Uint8Array, value: Uint8Array): Promise<void> {
+    if (value.length === 0) {
+      this.#entries.delete(bytesToHex(key))
+      return
+    }
     this.#entries.set(bytesToHex(key), {
       key: new Uint8Array(key),
       value: new Uint8Array(value),

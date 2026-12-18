@@ -463,4 +463,14 @@ describe('Block', () => {
     assert.notStrictEqual(bytesToHex(txRoot), bytesToHex(reversedTxRoot))
     assert.notStrictEqual(bytesToHex(receiptRoot), bytesToHex(reversedReceiptRoot))
   })
+
+  it('refuses to decode a block above the largest size', () => {
+    let refused: unknown
+    try {
+      qrl.Block.fromSerialized(new Uint8Array(qrl.MAX_BLOCK_SIZE + 1).fill(0xc0))
+    } catch (error) {
+      refused = error
+    }
+    assert.strictEqual((refused as qrl.BlockValidationError).code, 'BLOCK_OVERSIZED')
+  })
 })

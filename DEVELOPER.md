@@ -37,19 +37,55 @@ npm run build --workspace=@theqrl/vm
 
 ## Releases
 
-Release tooling is retained for the active package set only:
+The packages are released together, at one version, from the `main` branch.
+
+### How a release is made
+
+1. Bump the version of every package, and of the dependencies between them, in a pull request:
+
+   ```sh
+   npx tsx scripts/release-npm.ts --bump-version=<version>
+   ```
+
+2. Merge the pull request into `main`.
+
+The `Release` workflow (`.github/workflows/release.yml`) does the rest on each push to `main`:
+it runs the build and the tests, and then, for a version that npm does not have yet, publishes
+every package under the `latest` tag in the order of their dependencies, waits until the registry
+serves them, and makes a GitHub release for each (`@theqrl/<package>@<version>`). A push that
+changes no version publishes nothing.
+
+A release that stopped part way is run again from the Actions tab (`Run workflow`): the packages
+and the GitHub releases that were made are left as they are.
+
+### Trusted publishing
+
+The workflow publishes with npm trusted publishing (OIDC), from the `npm-publish` environment:
+there is no npm token in the repository. Each `@theqrl/*` package needs this workflow set as
+its trusted publisher on npm.
+
+### By hand
+
+The scripts the workflow runs can be run by hand, with an npm login that may publish to the
+`@theqrl` scope:
 
 ```sh
-tsx scripts/release-npm.ts [--bump-version=<version>] [--publish=<tag>] [--scope=<scope>] [--otp=<code>]
-tsx scripts/release-github.ts --version=<version> [--start-with=<package>]
+npx tsx scripts/release-npm.ts [--bump-version=<version>] [--publish=<tag>] [--scope=<scope>] [--otp=<code>]
+npx tsx scripts/release-github.ts --version=<version> [--start-with=<package>] [--target=<ref>] [--yes]
 ```
 
-The npm release script defaults to the `@theqrl/*` package scope. Use `--scope=<scope>` only for an explicit fork-style publish.
+The npm release script defaults to the `@theqrl/*` package scope. Use `--scope=<scope>` only for
+an explicit fork-style publish. Both scripts skip what is released already.
 
 Package changelogs are not maintained in this QRL-focused repository. GitHub release
 notes are generated from package metadata by default. For richer notes, add an
 optional `RELEASE_NOTES.md` to the package or summarize the release from the commit
 range.
+
+### Workflows
+
+Every action a workflow uses is pinned to a commit, with its version in a comment, and
+Dependabot keeps the pins current. A new action is added the same way.
 
 ## Development Tools
 
