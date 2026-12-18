@@ -8,6 +8,12 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    # eslint-plugin-import currently supports ESLint through v9.
+    ignore:
+      - dependency-name: "eslint"
+        versions: ["10.x"]
+      - dependency-name: "@eslint/js"
+        versions: ["10.x"]
     groups:
       dev-dependencies:
         patterns:

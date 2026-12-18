@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@eslint/js": "^9.22.0",
+    "@eslint/js": "^9.39.5",
     "@types/estree": "^1.0.11",
     "@types/node": "26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.26.1",
@@ -40,7 +40,7 @@
     "@vitest/ui": "^5.1.2",
     "cspell": "^10.7.0",
     "embedme": "1.22.1",
-    "eslint": "^9.22.0",
+    "eslint": "^9.39.5",
     "eslint-plugin-import": "^2.31.0",
     "lint-staged": "17.7.0",
     "lockfile-lint-api": "^5.10.2",
@@ -55,7 +55,7 @@
     "vitest": "^5.1.2"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "*"
+    "@rollup/rollup-linux-x64-gnu": "^4.70.2"
   },
   "engines": {
     "node": ">=20",
