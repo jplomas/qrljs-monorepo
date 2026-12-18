@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read # dorny/paths-filter lists the files a pull request changes
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}

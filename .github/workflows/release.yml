@@ -28,8 +28,8 @@ jobs:
   # ===========================================================================
   # Release: every package is published to npm at the version its
   # package.json names, if npm does not have that version yet, and a GitHub
-  # release is then made for each. A push to main that changes no version
-  # publishes nothing.
+  # release is then made for each that has none. A push to main that changes
+  # no version publishes nothing, and finds every release made already.
   #
   # Publishing uses npm trusted publishing (OIDC): no long-lived token; the
   # npm-publish environment gates the job. npm signs a provenance statement
@@ -113,9 +113,11 @@ jobs:
 
       # npm's CDN can lag the publish; the registry actually serving the
       # version gates the GitHub releases, so that a release never names a
-      # version consumers cannot install.
+      # version consumers cannot install. This and the next step run whether
+      # or not anything was published by this run: a run that comes after
+      # one that stopped part way, or after a publish by hand, still makes
+      # the GitHub releases that are missing.
       - name: Verify release is live on npm
-        if: steps.plan.outputs.release == 'true'
         env:
           RELEASE_VERSION: ${{ steps.plan.outputs.version }}
         run: |
@@ -139,8 +141,8 @@ jobs:
             fi
           done
 
+      # A release that exists already is left as it is.
       - name: Create GitHub releases
-        if: steps.plan.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: ${{ steps.plan.outputs.version }}

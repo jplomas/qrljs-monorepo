@@ -841,10 +841,11 @@ describe('runTx', () => {
     const before = await stateManager.getStateRoot()
 
     // The balance is not looked at first, and does not cover the value: the
-    // gas was taken and the nonce went up before that was found.
+    // gas was taken, 50000 at a price of 1, and the nonce went up before
+    // that was found.
     await assertRejects(() =>
       qrl.runTx({
-        tx: tx({ gasFeeCap: 1n, value: 1_000_000n }),
+        tx: tx({ gasTipCap: 1n, gasFeeCap: 1n, value: 1_000_000n }),
         stateManager,
         sender,
         skipBalance: true,
