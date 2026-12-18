@@ -1,9 +1,7 @@
-import { bigIntToUnpaddedBytes, bytesToHex, hexToBytes } from '@theqrl/util'
-
-import { HASH_BYTES, LOGS_BLOOM_BYTES, LOG_TOPIC_BYTES, ROOT_BYTES } from './constants.ts'
-import { blockError } from './errors.ts'
-
 import type { PrefixedHexString } from '@theqrl/util'
+import { bigIntToUnpaddedBytes, bytesToHex, hexToBytes } from '@theqrl/util'
+import { HASH_BYTES, LOG_TOPIC_BYTES, LOGS_BLOOM_BYTES, ROOT_BYTES } from './constants.ts'
+import { blockError } from './errors.ts'
 
 export type JSONHex = PrefixedHexString
 

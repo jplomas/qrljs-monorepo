@@ -1,4 +1,4 @@
-import { QRLJSErrorWithoutCode, equalsBytes } from '@theqrl/util'
+import { equalsBytes, QRLJSErrorWithoutCode } from '@theqrl/util'
 
 import { EMPTY_CODE_HASH, EMPTY_ROOT_HASH, STATE_HASH_BYTES, STATE_NONCE_MAX } from './constants.ts'
 

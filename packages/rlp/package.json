@@ -1,8 +1,12 @@
 {
   "name": "@theqrl/rlp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Recursive Length Prefix encoding helper retained for QRL serialization",
-  "keywords": ["qrl", "rlp", "serialization"],
+  "keywords": [
+    "qrl",
+    "rlp",
+    "serialization"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/rlp#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -35,7 +39,11 @@
   "bin": {
     "rlp": "bin/rlp.cjs"
   },
-  "files": ["dist", "bin", "src"],
+  "files": [
+    "dist",
+    "bin",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",

@@ -1,13 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-
+import type { PrefixedHexString } from '@theqrl/util'
 import { bytesToHex, hexToBytes, qrl as utilQrl } from '@theqrl/util'
 import { assert, describe, it } from 'vitest'
-
 import { qrl } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
 
 interface PrecompileFixture {
   Input: string

@@ -5,6 +5,7 @@ import type { qrl } from '@theqrl/util'
 import { createLogsBloom } from './bloom.ts'
 import { blockError } from './errors.ts'
 import type { Log } from './log.ts'
+import type { JSONHex } from './utils.ts'
 import {
   copyBytes,
   hex,
@@ -16,8 +17,6 @@ import {
   validateBloom,
   validateHash,
 } from './utils.ts'
-
-import type { JSONHex } from './utils.ts'
 
 export interface ReceiptData {
   txHash: Uint8Array

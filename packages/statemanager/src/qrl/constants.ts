@@ -1,6 +1,5 @@
-import { hexToBytes } from '@theqrl/util'
-
 import type { PrefixedHexString } from '@theqrl/util'
+import { hexToBytes } from '@theqrl/util'
 
 export const STATE_NONCE_MAX = 2n ** 64n - 1n
 export const STORAGE_KEY_BYTES = 64

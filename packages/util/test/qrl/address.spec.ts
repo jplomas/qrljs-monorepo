@@ -1,8 +1,6 @@
 import { assert, describe, it } from 'vitest'
-
-import { bytesToHex, hexToBytes, qrl } from '../../src/index.ts'
-
 import type { PrefixedHexString } from '../../src/index.ts'
+import { bytesToHex, hexToBytes, qrl } from '../../src/index.ts'
 
 describe('Address', () => {
   const LOWERCASE_ADDRESS =

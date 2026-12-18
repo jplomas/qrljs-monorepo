@@ -1,10 +1,8 @@
-import { assert, describe, it } from 'vitest'
+import type { PrefixedHexString } from '@theqrl/util'
 
 import { bytesToHex, hexToBytes, qrl as qrlUtil } from '@theqrl/util'
-
+import { assert, describe, it } from 'vitest'
 import { qrl } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
 
 describe('DynamicFeeTransaction', () => {
   const ADDRESS =

@@ -7,9 +7,8 @@ import { bytesToBigInt, bytesToHex, equalsBytes, type qrl } from '@theqrl/util'
 import { type RunTxContext } from './context.ts'
 import { runBlockError } from './errors.ts'
 import { createReceiptFromRunTxResult } from './receipt.ts'
-import { runTx } from './runTx.ts'
-
 import type { RunTxResult } from './result.ts'
+import { runTx } from './runTx.ts'
 
 /** What running a block asks of the blockchain the block is taken into. */
 export interface RunBlockBlockchain {

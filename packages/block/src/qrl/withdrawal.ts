@@ -1,11 +1,9 @@
+import type { Input } from '@theqrl/rlp'
 import { RLP } from '@theqrl/rlp'
 import { bytesToBigInt, qrl } from '@theqrl/util'
-
 import { blockError } from './errors.ts'
-import { bigintToRLP, quantity } from './utils.ts'
-
-import type { Input } from '@theqrl/rlp'
 import type { JSONHex } from './utils.ts'
+import { bigintToRLP, quantity } from './utils.ts'
 
 const MAX_UINT64 = (1n << 64n) - 1n
 const ADDRESS_BYTES = 64

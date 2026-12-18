@@ -1,10 +1,7 @@
 import { assert, describe, it } from 'vitest'
-
-import { RLP, utils } from '../src/index.ts'
-
-import { bytesToUtf8 } from './utils.ts'
-
 import type { NestedUint8Array } from '../src/index.ts'
+import { RLP, utils } from '../src/index.ts'
+import { bytesToUtf8 } from './utils.ts'
 
 const { bytesToHex, concatBytes, hexToBytes, utf8ToBytes } = utils
 
@@ -561,11 +558,8 @@ describe('hex prefix', () => {
 
 describe('recursive typings', () => {
   it('should not throw compilation error', () => {
-    type IsType<T, U> = Exclude<T, U> extends never
-      ? Exclude<U, T> extends never
-        ? true
-        : false
-      : false
+    type IsType<T, U> =
+      Exclude<T, U> extends never ? (Exclude<U, T> extends never ? true : false) : false
     const assertType = <T, U>(isTrue: IsType<T, U>) => {
       return isTrue
     }

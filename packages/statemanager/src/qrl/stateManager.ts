@@ -1,24 +1,22 @@
 import { keccak_512 } from '@noble/hashes/sha3.js'
 import { MerklePatriciaTrie } from '@theqrl/mpt'
 import { RLP } from '@theqrl/rlp'
+import type { PrefixedHexString } from '@theqrl/util'
 import {
-  QRLJSErrorWithoutCode,
   bigIntToUnpaddedBytes,
   bytesToHex,
   hexToBytes,
+  QRLJSErrorWithoutCode,
   qrl,
 } from '@theqrl/util'
-
 import { Account, normalizeBalance, normalizeNonce } from './account.ts'
+import type { GenesisState } from './genesis.ts'
 import {
   assertStorageKey,
   assertStorageValue,
   emptyStorageValue,
   isEmptyStorageValue,
 } from './storage.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
-import type { GenesisState } from './genesis.ts'
 
 interface StateLayer {
   accounts: Map<string, Account | undefined>

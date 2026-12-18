@@ -1,5 +1,5 @@
 import { assert, describe, it } from 'vitest'
-
+import type { PrefixedHexString } from '../../src/index.ts'
 import {
   bigIntToBytes,
   bigIntToUnpaddedBytes,
@@ -9,8 +9,6 @@ import {
   equalsBytes,
   hexToBytes,
 } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '../../src/index.ts'
 
 describe('byte helpers', () => {
   it('converts between 0x-prefixed hex and bytes', () => {

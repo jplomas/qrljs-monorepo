@@ -3,9 +3,9 @@ import { qrl as utilQrl } from '@theqrl/util'
 import { assert, describe, it } from 'vitest'
 
 import {
-  type TraceFrame,
   createFrameCollector,
   createRawStructLogCollector,
+  type TraceFrame,
 } from '../../src/qrl/tracer.ts'
 
 function address(byte: number): utilQrl.Address {

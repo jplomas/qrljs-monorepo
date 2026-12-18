@@ -1,9 +1,7 @@
+import type { PrefixedHexString } from '@theqrl/util'
 import { hexToBytes, qrl as utilQrl } from '@theqrl/util'
 import { assert, describe, it } from 'vitest'
-
 import { qrl as stateQrl } from '../../src/index.ts'
-
-import type { PrefixedHexString } from '@theqrl/util'
 
 const ADDRESS = utilQrl.Address.fromBytes(new Uint8Array(64).fill(0x11)).toString()
 

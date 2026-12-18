@@ -1,8 +1,12 @@
 {
   "name": "@theqrl/mpt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Minimal deterministic trie-root helper for QRL local execution",
-  "keywords": ["qrl", "merkle", "trie"],
+  "keywords": [
+    "qrl",
+    "merkle",
+    "trie"
+  ],
   "homepage": "https://github.com/theQRL/qrljs-monorepo/tree/qrl-adaptation/packages/mpt#readme",
   "bugs": {
     "url": "https://github.com/theQRL/qrljs-monorepo/issues"
@@ -14,7 +18,9 @@
   },
   "license": "MPL-2.0",
   "author": "QRL JS contributors",
-  "contributors": ["Aaron Kumavis <http://aaron.kumavis.me/> (https://github.com/kumavis)"],
+  "contributors": [
+    "Aaron Kumavis <http://aaron.kumavis.me/> (https://github.com/kumavis)"
+  ],
   "sideEffects": false,
   "type": "module",
   "exports": {
@@ -28,7 +34,10 @@
   },
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
-  "files": ["dist", "src"],
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "biome": "npx @biomejs/biome check",
     "biome:fix": "npx @biomejs/biome check --write",
@@ -50,8 +59,8 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.0.1",
-    "@theqrl/rlp": "^1.0.0",
-    "@theqrl/util": "^1.0.0"
+    "@theqrl/rlp": "^1.0.1",
+    "@theqrl/util": "^1.0.1"
   },
   "devDependencies": {},
   "engines": {

@@ -1,5 +1,5 @@
 import type { qrl } from '@theqrl/util'
-
+import type { JSONHex } from './utils.ts'
 import {
   copyBytes,
   hex,
@@ -9,8 +9,6 @@ import {
   validateHash,
   validateLogTopic,
 } from './utils.ts'
-
-import type { JSONHex } from './utils.ts'
 
 export interface LogData {
   address: qrl.Address
